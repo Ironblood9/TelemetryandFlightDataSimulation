@@ -16,6 +16,7 @@ add_library(fse_core STATIC
     ${CMAKE_SOURCE_DIR}/protocol/crc32.cpp
     ${CMAKE_SOURCE_DIR}/protocol/telemetry_frame.cpp
     ${CMAKE_SOURCE_DIR}/protocol/frame_encoder.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/transport/udp_transport.cpp
     src/autopilot.cpp
     src/atmosphere.cpp
     src/flight_model/aerodynamic_model.cpp
@@ -31,11 +32,16 @@ add_library(fse::core ALIAS fse_core)
 target_include_directories(fse_core
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
         $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}>
         $<INSTALL_INTERFACE:include>
 )
 
 target_link_libraries(fse_core PUBLIC fse::compile_options)
+
+if(WIN32)
+    target_link_libraries(fse_core PUBLIC ws2_32)
+endif()
 
 add_executable(flight_sim
     src/main.cpp

@@ -34,6 +34,7 @@ add_executable(fse_tests
     test_telemetry_frame.cpp
     test_frame_encoder.cpp
     test_golden_vectors.cpp
+    test_udp_transport.cpp
     test_types.cpp
     test_noise.cpp
     test_phase_enum.cpp
